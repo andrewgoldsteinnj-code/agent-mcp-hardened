@@ -1,0 +1,8 @@
+{
+  "server": "mcp-hardened",
+  "tools": {
+    "add_note": "448c43bc3649f3407c7b6af13a3f25a7872c366b2868054dca2b6744f1372f02",
+    "list_notes": "fc9113f9c7608d850e113ea0133b6da38617909b7474ef82299c434fac0c401f",
+    "read_note": "2b88b4c426fbafd012ef8d96b9ec9c6a804f14427bb3001bcfde951cee239124"
+  }
+}

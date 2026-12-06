@@ -1,0 +1,13 @@
+# Sample policy (fictional clients). The hashes below match no real key.
+# Make a key with:  python -m mcphard.keys
+# then paste its key_sha256 here and give the key to the client.
+
+[clients.reader]
+key_sha256 = "0000000000000000000000000000000000000000000000000000000000000001"
+tools = ["list_notes", "read_note"]
+calls_per_minute = 30
+
+[clients.editor]
+key_sha256 = "0000000000000000000000000000000000000000000000000000000000000002"
+tools = ["list_notes", "read_note", "add_note"]
+calls_per_minute = 10

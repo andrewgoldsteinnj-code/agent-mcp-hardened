@@ -1,0 +1,93 @@
+"""Checks for the secure repo template (DECISIONS D10). Plain text parsing, no YAML dependency."""
+import pathlib
+import re
+
+import pytest
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+WORKFLOWS = sorted((ROOT / ".github" / "workflows").glob("*.y*ml"))
+SHA_PIN = re.compile(r"^[\w.-]+/[\w./-]+@[0-9a-f]{40}$")
+
+
+def requirement_pins(path):
+    pins = {}
+    for raw in path.read_text().splitlines():
+        line = raw.split("#", 1)[0].strip()
+        if not line:
+            continue
+        name, sep, version = line.partition("==")
+        assert sep, f"{path.name}: '{line}' is not pinned with =="
+        name = re.sub(r"\[.*\]", "", name).strip()
+        pins[re.sub(r"[-_.]+", "-", name).lower()] = version.strip()
+    return pins
+
+
+def test_there_are_workflows():
+    assert WORKFLOWS
+
+
+@pytest.mark.parametrize("wf", WORKFLOWS, ids=lambda p: p.name)
+def test_every_action_is_pinned_to_a_commit_sha(wf):
+    for line in wf.read_text().splitlines():
+        m = re.match(r"^\s*(?:-\s*)?uses:\s*([^\s#]+)", line)
+        if m and not m.group(1).startswith("./"):
+            assert SHA_PIN.match(m.group(1)), f"{wf.name}: not pinned to a full SHA: {m.group(1)}"
+
+
+@pytest.mark.parametrize("wf", WORKFLOWS, ids=lambda p: p.name)
+def test_workflow_token_is_read_only(wf):
+    text = wf.read_text()
+    assert re.search(r"^permissions:\s*$\n\s+contents:\s*read\s*$", text, re.M), (
+        f"{wf.name}: needs a top-level 'permissions: contents: read'"
+    )
+    assert not re.search(r":\s*write\b", text), f"{wf.name}: grants a write permission"
+    assert "write-all" not in text and "pull_request_target" not in text
+
+
+def test_dependabot_watches_pip_and_actions():
+    text = (ROOT / ".github" / "dependabot.yml").read_text()
+    for eco in ("pip", "github-actions"):
+        assert re.search(rf'package-ecosystem:\s*"?{eco}"?', text), eco
+
+
+def test_codeowners_covers_workflows_tests_and_threat_model():
+    text = (ROOT / ".github" / "CODEOWNERS").read_text()
+    owned = {line.split()[0] for line in text.splitlines() if line.strip() and not line.startswith("#")}
+    assert {"/.github/", "/tests/", "/THREAT_MODEL.md"} <= owned
+
+
+def test_every_requirement_is_in_the_lockfile_at_the_same_version():
+    direct = requirement_pins(ROOT / "requirements.txt")
+    locked = requirement_pins(ROOT / "requirements-lock.txt")
+    for name, version in direct.items():
+        assert locked.get(name) == version, f"{name}=={version} missing or different in requirements-lock.txt"
+
+
+def test_dev_requirements_are_pinned():
+    assert requirement_pins(ROOT / "requirements-dev.txt")
+
+
+def test_ci_installs_from_the_lockfile_and_scans_it():
+    ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text()
+    assert "-r requirements-lock.txt" in ci
+    assert "requirements.txt:requirements-lock.txt" in ci
+    assert "scripts/osv_gate.py" in ci
+
+
+def test_semgrep_runs_in_ci_from_a_pinned_lockfile():
+    ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text()
+    assert "-r requirements-sast-lock.txt" in ci
+    assert "scripts/semgrep_gate.py" in ci
+    assert "--metrics=off" in ci
+    locked = requirement_pins(ROOT / "requirements-sast-lock.txt")
+    assert locked.get("semgrep") == requirement_pins(ROOT / "requirements-sast.txt")["semgrep"]
+
+
+def test_gitignore_keeps_secrets_and_audit_logs_out():
+    text = (ROOT / ".gitignore").read_text().split()
+    assert {".env*", "*.pem", "*.key", "*.jsonl"} <= set(text)
+
+
+def test_no_real_policy_file_is_committed():
+    # Only the sample policy, whose hashes match no key, belongs in the repo.
+    assert [p.name for p in ROOT.rglob("*.toml") if ".git" not in p.parts and p.name != "pyproject.toml"] == ["policy.example.toml"]

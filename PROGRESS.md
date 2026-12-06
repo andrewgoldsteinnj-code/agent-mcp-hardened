@@ -1,0 +1,9 @@
+# Progress
+
+## 2026-12-05/06: v0.1 (portfolio-ideas issue 15)
+- New private repo, chosen by Andrew (D1).
+- Hardened MCP server: `mcphard/` with key auth (D3), TOML policy (D4), argument checks and path containment (D5), untrusted output labels (D6), rate limit (D7), audit log (D8), tool lockfile (D9). Demo: `python -m mcphard.demo`.
+- Three skills in `skills/`: MCP server security review, agent threat model writer, AI incident tabletop facilitator.
+- Secure template and CI copied from the Identity Lab (D10 to D12).
+- Tests: 136 pass on Python 3.12.
+- Mutation check: each of these changes, made on purpose, failed at least one test: skip the allowlist (4 failed), skip the rate limit (2), allow extra fields (2), skip the control-character check (5), skip path containment (1), allow overwrite (2), log raw arguments (1), let the audit log fail open (1), list every tool to every caller (2), drop the 413 check (1), follow symlinks on read (1, after adding a test for an in-folder symlink).
