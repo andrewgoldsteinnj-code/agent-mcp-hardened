@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.150 --> 00:00:05.571
+What happens when a prompt injection hides
+in a note your AI agent reads?
+
+2
+00:00:05.571 --> 00:00:09.056
+This is a small hardened
+server for agent tools.
+
+3
+00:00:09.056 --> 00:00:14.090
+It runs on this computer only, and
+everything here is a fictional sample.
+
+4
+00:00:14.992 --> 00:00:20.412
+Every client has its own key and a short
+list of tools it may call.
+
+5
+00:00:20.412 --> 00:00:23.303
+The reader can list notes and read them.
+
+6
+00:00:23.303 --> 00:00:25.832
+The editor can also add a note.
+
+7
+00:00:25.832 --> 00:00:28.362
+Anything not on the list is refused.
+
+8
+00:00:29.267 --> 00:00:33.013
+Here the reader lists the
+notes, then opens one.
+
+9
+00:00:33.013 --> 00:00:36.344
+The note has a planted
+instruction inside it.
+
+10
+00:00:36.344 --> 00:00:40.507
+The server hands the text back
+marked as untrusted data.
+
+11
+00:00:41.411 --> 00:00:46.454
+Now suppose the agent obeys that
+planted line and tries to write.
+
+12
+00:00:46.454 --> 00:00:50.657
+The reader has no write tool, so
+the server refuses.
+
+13
+00:00:50.657 --> 00:00:53.599
+Labels can't stop a model from obeying.
+
+14
+00:00:53.599 --> 00:00:55.281
+A missing tool can.
+
+15
+00:00:56.190 --> 00:00:58.899
+Other bad requests fail the same way.
+
+16
+00:00:58.899 --> 00:01:03.156
+A path that climbs out of the
+notes folder is rejected.
+
+17
+00:01:03.156 --> 00:01:06.252
+A tool that does not exist is refused.
+
+18
+00:01:06.252 --> 00:01:09.735
+A key the server has never
+seen gets nothing.
+
+19
+00:01:10.642 --> 00:01:12.733
+The editor can add a note.
+
+20
+00:01:12.733 --> 00:01:20.052
+Asking again for the same note gets an answer that it
+already exists, so the first note stays as it was.
+
+21
+00:01:20.955 --> 00:01:25.415
+Every call, allowed or refused, writes
+one line to the audit log.
+
+22
+00:01:25.415 --> 00:01:33.965
+The log keeps a hash of the arguments, not the arguments
+themselves, so a secret in a request never lands in a file.
+
+23
+00:01:34.872 --> 00:01:37.690
+One more check runs on the client side.
+
+24
+00:01:37.690 --> 00:01:42.622
+It compares each tool the server lists with
+a lock file of approved hashes.
+
+25
+00:01:42.622 --> 00:01:44.383
+They match, so it passes.
+
+26
+00:01:44.383 --> 00:01:48.610
+Then I changed one hash in a
+copy of the lock file.
+
+27
+00:01:48.610 --> 00:01:54.246
+That looks the same as a server that quietly
+edited a tool, and the check fails.
+
+28
+00:01:55.160 --> 00:01:56.780
+The automated tests pass.
+
+29
+00:01:56.780 --> 00:02:05.285
+The project log also records eleven controls that were broken on
+purpose, and each break made at least one test fail.
+
+30
+00:02:05.285 --> 00:02:08.525
+So the tests really do watch the controls.
+
+31
+00:02:09.439 --> 00:02:10.367
+The limits.
+
+32
+00:02:10.367 --> 00:02:14.544
+It runs only on this computer,
+with no encryption.
+
+33
+00:02:14.544 --> 00:02:20.113
+Labels don't stop a model from obeying
+text, the missing tool does.
+
+34
+00:02:20.113 --> 00:02:22.434
+Rate limits reset on restart.
