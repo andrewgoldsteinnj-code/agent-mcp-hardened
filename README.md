@@ -72,6 +72,9 @@ THREAT_MODEL.md maps each threat to its control and the test that proves it. DEC
 
 Install: copy a skill's folder into `~/.claude/skills/` for Claude Code, or zip the folder and upload it in Claude's skill settings. The skills are Markdown only and run no code.
 
+## Recorded demo
+A video with a synthetic voice and closed captions, plus a click-through of the same steps, as plain static files made from a real local run: [demo/README.md](demo/README.md).
+
 ## Check locally before you push
 
 GitHub Actions can be unavailable, so run the checks on your own machine first. `scripts/check.sh` runs the tests, a gitleaks history scan, OSV-Scanner and Semgrep with the same pins and blocking rules as the shared pipeline ([appsec-pipeline](https://github.com/andrewgoldsteinnj-code/appsec-pipeline)), and prints a PASS or FAIL line per stage. Paste that summary into the PR description.

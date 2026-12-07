@@ -17,3 +17,6 @@
 
 ## 2026-12-07: client-side pin check (D17)
 - `mcphard/pin.py` and `python -m mcphard.pin`: refuses a server whose tools changed or that lists an unreviewed tool. 7 new tests against the live test server (147 pass). The wire hashes matched the lockfile first time.
+
+## 2026-12-07: recorded demo (D18)
+- Added `demo/`: a video of about 2 minutes 25 seconds (synthetic voice, closed captions, a second copy with captions burned in) and a click-through page. It shows the planted injection note, the refused write, three other refusals, the editor write and the refused overwrite, the audit lines, and the pin check passing and then failing. 147 tests passed during the recording run.
