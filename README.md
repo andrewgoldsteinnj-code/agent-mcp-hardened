@@ -58,7 +58,7 @@ Clients connect to `http://127.0.0.1:8765/mcp` with `Authorization: Bearer <key>
 | Rate limit | Per client, per minute | `mcphard/ratelimit.py` |
 | Audit log | One JSON line per call; arguments hashed, keys never logged; fails closed | `mcphard/audit.py` |
 | Request limits | 411/413 before MCP parses; DNS rebinding protection | `mcphard/server.py` |
-| Tool pinning | `tools.lock.json` hashes each tool's description and schema; a test fails on drift | `mcphard/manifest.py` |
+| Tool pinning | `tools.lock.json` hashes each tool's description and schema; a test fails on drift. A client check (`MCPHARD_KEY=... python -m mcphard.pin URL tools.lock.json`) refuses a server whose tools changed or that shows a tool never reviewed | `mcphard/manifest.py`, `mcphard/pin.py` |
 
 THREAT_MODEL.md maps each threat to its control and the test that proves it. DECISIONS.md explains each choice.
 

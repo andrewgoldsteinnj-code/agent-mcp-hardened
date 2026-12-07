@@ -30,3 +30,9 @@ def call(url: str, key: str | None, tool: str, args) -> dict:
 def list_tools(url: str, key: str | None) -> list[str]:
     [result] = asyncio.run(_session(url, key, [None]))
     return [t.name for t in result.tools]
+
+
+def list_tool_objects(url: str, key: str | None) -> list:
+    """The full tool definitions the server sends, for pin checks."""
+    [result] = asyncio.run(_session(url, key, [None]))
+    return list(result.tools)

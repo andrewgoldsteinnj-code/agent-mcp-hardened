@@ -13,4 +13,7 @@
 
 ## 2026-12-07: key expiry (D16)
 - `expires` per client in the policy; the gate denies an expired key as `key_expired` (audited with the client name) and `tools/list` shows it nothing. 4 new tests (140 pass).
-- Not done: Dockerfile, client-side lockfile pin check, per-skill pages (still in NEXT.md).
+- Not done: Dockerfile, per-skill pages (still in NEXT.md).
+
+## 2026-12-07: client-side pin check (D17)
+- `mcphard/pin.py` and `python -m mcphard.pin`: refuses a server whose tools changed or that lists an unreviewed tool. 7 new tests against the live test server (147 pass). The wire hashes matched the lockfile first time.
