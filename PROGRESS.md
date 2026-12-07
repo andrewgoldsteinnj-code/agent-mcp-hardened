@@ -7,3 +7,6 @@
 - Secure template and CI copied from the Identity Lab (D10 to D12).
 - Tests: 136 pass on Python 3.12.
 - Mutation check: each of these changes, made on purpose, failed at least one test: skip the allowlist (4 failed), skip the rate limit (2), allow extra fields (2), skip the control-character check (5), skip path containment (1), allow overwrite (2), log raw arguments (1), let the audit log fail open (1), list every tool to every caller (2), drop the 413 check (1), follow symlinks on read (1, after adding a test for an in-folder symlink).
+
+## 2026-12-07: local check
+- Added `scripts/check.sh` (copied from appsec-pipeline PR #3) and `.appsec-check.env`: tests, gitleaks, OSV-Scanner and Semgrep run on the developer machine with the same pins and gates as CI. CI is unchanged. Ran it here: all stages PASS (Semgrep through a sandbox-only docker wrapper for the egress proxy CA, not in the repo).
