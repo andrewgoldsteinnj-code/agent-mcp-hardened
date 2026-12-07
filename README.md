@@ -87,7 +87,7 @@ It needs bash, git, curl, python3 and Docker (Semgrep runs in its pinned image).
 ## Known limits
 
 - **Local only.** No TLS; binds 127.0.0.1. Hosting is a later step (DECISIONS D14).
-- **Simple keys.** No expiry or rotation; a leaked key works until its hash is removed from the policy.
+- **Simple keys.** A client can have an `expires` time, after which its key is denied as `key_expired`; without one a key works until its hash is removed from the policy. There is no rotation: to replace a key, add a new client and remove the old one.
 - **Labels don't stop a model.** Marking note text as untrusted helps a client, but a model can still obey it. The control that holds is that a read-only client has no write tool.
 - **Rate limits are in memory.** They reset on restart and don't cover unauthenticated requests.
 - **MCP plumbing isn't audited.** `initialize`, `tools/list` and requests refused by the Host check write no audit line.

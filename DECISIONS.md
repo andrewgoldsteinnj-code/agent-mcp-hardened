@@ -44,3 +44,6 @@ The portfolio issue says "reference MCP server on AWS". Hosting costs money and 
 
 ## D15: no branch ruleset while private (same as Identity Lab D15)
 GitHub refuses rulesets on a private repo without a paid plan. Until the repo goes public, `main` is guarded by the push deny rules in `.claude/settings.json` and by Andrew merging by hand.
+
+## D16: optional key expiry (2026-12-07)
+A client in the policy may have `expires`, a TOML datetime with a timezone. The gate checks it right after the key is verified, so the audit line names the client, and before the tool check. A key at or past its time is denied as `key_expired`, and `tools/list` shows an expired client nothing. A date without a time or a datetime without a timezone is refused at load, so a policy can't mean two things. No `expires` means no expiry, as before. The clock is a parameter of `Gate` so tests don't wait.

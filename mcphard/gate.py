@@ -1,10 +1,12 @@
 """The one check every tool call passes, in this order (DECISIONS D2):
 
 1. key: a Bearer key whose SHA-256 matches a client in the policy
-2. tool: the name is a known tool
-3. allowlist: the client may call it
-4. rate: the client is under its calls_per_minute
-5. args: the arguments pass the tool's field checks
+2. expiry: the client's key has not passed its `expires` time, if it has one
+   (checked after the key is verified, so the audit line can name the client)
+3. tool: the name is a known tool
+4. allowlist: the client may call it
+5. rate: the client is under its calls_per_minute
+6. args: the arguments pass the tool's field checks
 
 Every outcome writes exactly one audit line. If the line can't be written the call is
 denied (fail closed). An unexpected error is a logged deny, never a crash.
@@ -14,6 +16,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+from datetime import datetime, timezone
 
 from mcphard import validate
 from mcphard.audit import AuditLog
@@ -55,10 +58,14 @@ def client_for(auth_header, policy: Policy) -> Client:
 
 
 class Gate:
-    def __init__(self, policy: Policy, audit: AuditLog, limiter: RateLimiter | None = None):
+    def __init__(self, policy: Policy, audit: AuditLog, limiter: RateLimiter | None = None, now=None):
         self.policy = policy
         self.audit = audit
         self.limiter = limiter or RateLimiter()
+        self._now = now or (lambda: datetime.now(timezone.utc))
+
+    def _expired(self, client: Client) -> bool:
+        return client.expires is not None and self._now() >= client.expires
 
     def _log(self, client, tool, decision, reason, args) -> None:
         try:
@@ -87,6 +94,8 @@ class Gate:
             # No verified identity, so nothing the caller claims is logged as the client.
             self._deny(None, tool, denied.reason, args)
         name = client.name
+        if self._expired(client):
+            self._deny(name, tool, "key_expired", args)
         if not isinstance(tool, str) or tool not in TOOLS:
             self._deny(name, tool, "unknown_tool", args)
         if tool not in client.tools:
@@ -105,5 +114,7 @@ class Gate:
         try:
             client = client_for(auth_header, self.policy)
         except CallDenied:
+            return []
+        if self._expired(client):
             return []
         return [n for n in TOOLS if n in client.tools]

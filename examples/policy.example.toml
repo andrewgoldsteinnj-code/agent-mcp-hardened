@@ -6,6 +6,7 @@
 key_sha256 = "0000000000000000000000000000000000000000000000000000000000000001"
 tools = ["list_notes", "read_note"]
 calls_per_minute = 30
+expires = 2027-12-31T00:00:00Z   # optional; after this moment the key is denied as key_expired
 
 [clients.editor]
 key_sha256 = "0000000000000000000000000000000000000000000000000000000000000002"

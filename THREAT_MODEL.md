@@ -41,7 +41,7 @@ Each control was checked by breaking it on purpose and confirming at least one t
 
 ## Out of scope for v0.1
 - TLS. The server binds 127.0.0.1 only; anything beyond localhost needs TLS in front.
-- Key rotation and expiry. Keys last until removed from the policy.
+- Key rotation. A key can expire (D16) but there is no changeover window; to replace one, add a new client and remove the old.
 - Stopping a model from obeying injected text. The server labels it; it can't control the model.
 - Rate limits on unauthenticated requests, and limits that survive a restart.
 

@@ -50,3 +50,20 @@ def test_clients_mapping_is_read_only():
     with pytest.raises(TypeError):
         p.clients["x"] = None
     assert policy_mod.MAX_CALLS_PER_MINUTE == 600
+
+
+def test_expires_must_be_a_datetime_with_a_timezone():
+    import datetime as dt
+    ok = good(); ok["clients"]["r"]["expires"] = dt.datetime(2027, 3, 1, tzinfo=dt.timezone.utc)
+    assert Policy.parse(ok).clients["r"].expires == dt.datetime(2027, 3, 1, tzinfo=dt.timezone.utc)
+    assert Policy.parse(good()).clients["r"].expires is None
+    for bad in (dt.datetime(2027, 3, 1), dt.date(2027, 3, 1), "2027-03-01", 5):
+        d = good(); d["clients"]["r"]["expires"] = bad
+        with pytest.raises(PolicyError, match="expires"):
+            Policy.parse(d)
+
+
+def test_expires_loads_from_toml_text():
+    import tomllib
+    data = tomllib.loads('[clients.r]\nkey_sha256 = "' + H1 + '"\ntools = ["read_note"]\nexpires = 2027-03-01T00:00:00Z\n')
+    assert Policy.parse(data).clients["r"].expires.year == 2027
