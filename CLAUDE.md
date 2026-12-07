@@ -19,3 +19,4 @@ Read DECISIONS.md and THREAT_MODEL.md before starting work. Log finished work in
 - One issue per session. Stay inside its scope.
 - Tests must pass before finishing (a Stop hook runs `pytest -q`).
 - Setup: `pip install -r requirements-lock.txt -r requirements-dev.txt` on Python 3.12.
+- Before every push or PR, run `scripts/check.sh` (tests, secret scan, dependency scan, Semgrep, the same checks CI runs) and paste its summary block into the PR description. GitHub Actions may be unavailable, so don't rely on it. `scripts/check.sh --install-hook` runs it on every push.
