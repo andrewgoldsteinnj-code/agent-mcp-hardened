@@ -44,3 +44,9 @@ The portfolio issue says "reference MCP server on AWS". Hosting costs money and 
 
 ## D15: no branch ruleset while private (same as Identity Lab D15)
 GitHub refuses rulesets on a private repo without a paid plan. Until the repo goes public, `main` is guarded by the push deny rules in `.claude/settings.json` and by Andrew merging by hand.
+
+## D16: optional key expiry (2026-12-07)
+A client in the policy may have `expires`, a TOML datetime with a timezone. The gate checks it right after the key is verified, so the audit line names the client, and before the tool check. A key at or past its time is denied as `key_expired`, and `tools/list` shows an expired client nothing. A date without a time or a datetime without a timezone is refused at load, so a policy can't mean two things. No `expires` means no expiry, as before. The clock is a parameter of `Gate` so tests don't wait.
+
+## D17: client-side pin check (2026-12-07)
+`python -m mcphard.pin URL LOCKFILE` lists the tools a key is shown, hashes each one the same way `manifest.py` does, and exits 1 if one differs from the lockfile or isn't in it. A lockfile tool the key isn't shown is fine, because the policy hides tools from clients that can't call them. The key comes from `MCPHARD_KEY`, not argv, so it isn't in a process list; a test checks it never reaches the output. Hashing moved to `hash_tool(tool)` so server and client share one canonical form. The check only proves the server matches the lockfile you hold; it does not prove the lockfile itself was reviewed.

@@ -126,3 +126,40 @@ def test_visible_tools(gate, keys):
     assert gate.visible_tools(f"Bearer {keys['reader']}") == ["list_notes", "read_note"]
     assert gate.visible_tools(None) == []
     assert gate.visible_tools("Bearer nope") == []
+
+
+def _expiring_gate(keys, audit_sink, now):
+    import datetime as dt
+    from mcphard.audit import AuditLog
+    from mcphard.gate import Gate
+    from mcphard.keys import key_hash
+    from mcphard.policy import Policy
+    end = dt.datetime(2027, 3, 1, tzinfo=dt.timezone.utc)
+    policy = Policy.parse({"clients": {
+        "reader": {"key_sha256": key_hash(keys["reader"]), "tools": ["list_notes"], "expires": end},
+        "editor": {"key_sha256": key_hash(keys["editor"]), "tools": ["list_notes"]},
+    }})
+    return Gate(policy, AuditLog(audit_sink), now=lambda: now[0]), end
+
+
+def test_expired_key_is_denied_and_logged_with_the_client(keys, audit_sink):
+    import datetime as dt
+    now = [dt.datetime(2027, 2, 28, 23, 59, tzinfo=dt.timezone.utc)]
+    gate, end = _expiring_gate(keys, audit_sink, now)
+    reader = f"Bearer {keys['reader']}"
+    gate.authorize(reader, "list_notes", {})
+    assert gate.visible_tools(reader) == ["list_notes"]
+    now[0] = end  # the moment of expiry already counts as expired
+    d = deny_reason(gate, reader, "list_notes", {})
+    assert d.reason == "key_expired" and d.client == "reader"
+    assert gate.visible_tools(reader) == []
+    last = lines(audit_sink)[-1]
+    assert (last["client"], last["decision"], last["reason"]) == ("reader", "deny", "key_expired")
+
+
+def test_expiry_is_checked_before_the_tool_and_only_hits_that_client(keys, audit_sink):
+    import datetime as dt
+    now = [dt.datetime(2030, 1, 1, tzinfo=dt.timezone.utc)]
+    gate, _ = _expiring_gate(keys, audit_sink, now)
+    assert deny_reason(gate, f"Bearer {keys['reader']}", "no_such_tool", {}).reason == "key_expired"
+    gate.authorize(f"Bearer {keys['editor']}", "list_notes", {})  # no expires: still works

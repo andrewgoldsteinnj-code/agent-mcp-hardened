@@ -14,10 +14,15 @@ from mcphard.server import mcp_tool
 from mcphard.tools import TOOLS
 
 
-def tool_hash(name: str) -> str:
-    data = mcp_tool(name).model_dump(mode="json", by_alias=True, exclude_none=True)
+def hash_tool(tool) -> str:
+    """Hash any MCP Tool object the same way, so a client can hash what a server sent."""
+    data = tool.model_dump(mode="json", by_alias=True, exclude_none=True)
     canonical = json.dumps(data, sort_keys=True, ensure_ascii=True, separators=(",", ":"))
     return hashlib.sha256(canonical.encode()).hexdigest()
+
+
+def tool_hash(name: str) -> str:
+    return hash_tool(mcp_tool(name))
 
 
 def manifest() -> dict:

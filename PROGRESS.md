@@ -10,3 +10,10 @@
 
 ## 2026-12-07: local check
 - Added `scripts/check.sh` (copied from appsec-pipeline PR #3) and `.appsec-check.env`: tests, gitleaks, OSV-Scanner and Semgrep run on the developer machine with the same pins and gates as CI. CI is unchanged. Ran it here: all stages PASS (Semgrep through a sandbox-only docker wrapper for the egress proxy CA, not in the repo).
+
+## 2026-12-07: key expiry (D16)
+- `expires` per client in the policy; the gate denies an expired key as `key_expired` (audited with the client name) and `tools/list` shows it nothing. 4 new tests (140 pass).
+- Not done: Dockerfile, per-skill pages (still in NEXT.md).
+
+## 2026-12-07: client-side pin check (D17)
+- `mcphard/pin.py` and `python -m mcphard.pin`: refuses a server whose tools changed or that lists an unreviewed tool. 7 new tests against the live test server (147 pass). The wire hashes matched the lockfile first time.

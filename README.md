@@ -58,7 +58,7 @@ Clients connect to `http://127.0.0.1:8765/mcp` with `Authorization: Bearer <key>
 | Rate limit | Per client, per minute | `mcphard/ratelimit.py` |
 | Audit log | One JSON line per call; arguments hashed, keys never logged; fails closed | `mcphard/audit.py` |
 | Request limits | 411/413 before MCP parses; DNS rebinding protection | `mcphard/server.py` |
-| Tool pinning | `tools.lock.json` hashes each tool's description and schema; a test fails on drift | `mcphard/manifest.py` |
+| Tool pinning | `tools.lock.json` hashes each tool's description and schema; a test fails on drift. A client check (`MCPHARD_KEY=... python -m mcphard.pin URL tools.lock.json`) refuses a server whose tools changed or that shows a tool never reviewed | `mcphard/manifest.py`, `mcphard/pin.py` |
 
 THREAT_MODEL.md maps each threat to its control and the test that proves it. DECISIONS.md explains each choice.
 
@@ -87,7 +87,7 @@ It needs bash, git, curl, python3 and Docker (Semgrep runs in its pinned image).
 ## Known limits
 
 - **Local only.** No TLS; binds 127.0.0.1. Hosting is a later step (DECISIONS D14).
-- **Simple keys.** No expiry or rotation; a leaked key works until its hash is removed from the policy.
+- **Simple keys.** A client can have an `expires` time, after which its key is denied as `key_expired`; without one a key works until its hash is removed from the policy. There is no rotation: to replace a key, add a new client and remove the old one.
 - **Labels don't stop a model.** Marking note text as untrusted helps a client, but a model can still obey it. The control that holds is that a read-only client has no write tool.
 - **Rate limits are in memory.** They reset on restart and don't cover unauthenticated requests.
 - **MCP plumbing isn't audited.** `initialize`, `tools/list` and requests refused by the Host check write no audit line.
