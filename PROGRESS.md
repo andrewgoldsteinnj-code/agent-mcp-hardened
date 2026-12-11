@@ -20,3 +20,8 @@
 
 ## 2026-12-07: recorded demo (D18)
 - Added `demo/`: a video of about 2 minutes 25 seconds (synthetic voice, closed captions, a second copy with captions burned in) and a click-through page. It shows the planted injection note, the refused write, three other refusals, the editor write and the refused overwrite, the audit lines, and the pin check passing and then failing. 147 tests passed during the recording run.
+
+## 2026-12-11: repair lockfiles after Dependabot merges
+- `requirements-lock.txt`: httpcore2 2.18.0 to 2.18.1, because httpx2 2.18.1 requires it. The lock could not be installed before.
+- `requirements-sast-lock.txt`: put otlp-proto-common (1.45.3), instrumentation-threading and util-http (0.66b3) back to a set that resolves. Both locks now install in a clean Python 3.12 venv and `pip check` is clean.
+- Not fixed here: OSV reports 6 known issues in the CI-only SAST lock (mcp 1.29.0 and wcmatch 8.5.2, pulled in by Semgrep). That lock is not part of the shipped server.
