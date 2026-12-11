@@ -41,7 +41,7 @@ opentelemetry-sdk==1.45.3
 opentelemetry-semantic-conventions==0.66b3
 opentelemetry-util-http==0.66b3
 packaging==26.4
-peewee==3.19.0
+peewee==4.5.3
 protobuf==7.36.2
 pycparser==3.12
 pydantic==2.14.4
