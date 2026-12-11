@@ -9,7 +9,7 @@ click==8.5.1
 cryptography==51.0.1
 h11==0.16.0
 httpcore2==2.18.0
-httpx2==2.18.0
+httpx2==2.18.1
 idna==3.21
 jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
