@@ -35,7 +35,7 @@ opentelemetry-exporter-otlp-proto-http==1.45.3
 opentelemetry-instrumentation==0.66b3
 opentelemetry-instrumentation-logging==0.66b3
 opentelemetry-instrumentation-requests==0.66b3
-opentelemetry-instrumentation-threading==0.66b3
+opentelemetry-instrumentation-threading==0.67b1
 opentelemetry-proto==1.45.3
 opentelemetry-sdk==1.45.3
 opentelemetry-semantic-conventions==0.66b3
