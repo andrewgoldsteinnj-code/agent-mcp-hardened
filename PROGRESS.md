@@ -25,3 +25,7 @@
 - `requirements-lock.txt`: httpcore2 2.18.0 to 2.18.1, because httpx2 2.18.1 requires it. The lock could not be installed before.
 - `requirements-sast-lock.txt`: put otlp-proto-common (1.45.3), instrumentation-threading and util-http (0.66b3) back to a set that resolves. Both locks now install in a clean Python 3.12 venv and `pip check` is clean.
 - Not fixed here: OSV reports 6 known issues in the CI-only SAST lock (mcp 1.29.0 and wcmatch 8.5.2, pulled in by Semgrep). That lock is not part of the shipped server.
+
+## 2026-12-16: skill zips
+- `scripts/package_skills.py` writes one zip per skill (only `SKILL.md` inside, fixed timestamps so the bytes repeat). Refuses a skill folder with extra files (D13). 2 new tests (149 pass). Not uploaded to Claude anywhere; Andrew uploads.
+- Not done: AWS hosting, Dockerfile. Both change the bind and host rules, so they need a design decision first.

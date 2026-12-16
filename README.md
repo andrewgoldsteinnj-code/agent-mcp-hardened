@@ -70,7 +70,7 @@ THREAT_MODEL.md maps each threat to its control and the test that proves it. DEC
 | `skills/agent-threat-model-writer` | Turn a description of an agent's tools, data and credentials into a THREAT_MODEL.md |
 | `skills/ai-incident-tabletop-facilitator` | Run a 45 to 60 minute AI incident tabletop in chat and write the after-action report |
 
-Install: copy a skill's folder into `~/.claude/skills/` for Claude Code, or zip the folder and upload it in Claude's skill settings. The skills are Markdown only and run no code.
+Install: copy a skill's folder into `~/.claude/skills/` for Claude Code, or run `python scripts/package_skills.py` and upload the zip for that skill in Claude's skill settings (one zip per skill, only `SKILL.md` inside, same bytes every run). The skills are Markdown only and run no code.
 
 ## Recorded demo
 A video with a synthetic voice and closed captions, plus a click-through of the same steps, as plain static files made from a real local run: [demo/README.md](demo/README.md).
