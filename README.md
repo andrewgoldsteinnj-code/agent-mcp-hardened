@@ -77,7 +77,7 @@ A video with a synthetic voice and closed captions, plus a click-through of the 
 
 ## Check locally before you push
 
-GitHub Actions can be unavailable, so run the checks on your own machine first. `scripts/check.sh` runs the tests, a gitleaks history scan, OSV-Scanner and Semgrep with the same pins and blocking rules as the shared pipeline ([appsec-pipeline](https://github.com/andrewgoldsteinnj-code/appsec-pipeline)), and prints a PASS or FAIL line per stage. Paste that summary into the PR description.
+Run the checks on your own machine before pushing. `scripts/check.sh` runs the tests, a gitleaks history scan, OSV-Scanner and Semgrep with the same pins and blocking rules as the shared pipeline ([appsec-pipeline](https://github.com/andrewgoldsteinnj-code/appsec-pipeline)), and prints a PASS or FAIL line per stage. Paste that summary into the PR description.
 
 ```
 pip install -r requirements-lock.txt -r requirements-dev.txt
