@@ -28,3 +28,7 @@
 
 ## 2026-12-16: portfolio wording cleanup
 - Reworded the local checks paragraph in the README.
+
+## 2026-12-16: skill zips
+- `scripts/package_skills.py` writes one zip per skill (only `SKILL.md` inside, fixed timestamps so the bytes repeat). Refuses a skill folder with extra files (D13). 2 new tests (149 pass). Not uploaded to Claude anywhere; Andrew uploads.
+- Not done: AWS hosting, Dockerfile. Both change the bind and host rules, so they need a design decision first.

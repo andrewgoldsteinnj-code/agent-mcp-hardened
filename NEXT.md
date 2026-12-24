@@ -7,6 +7,6 @@ Ideas that are out of scope for v0.1. Each needs Andrew's go-ahead before it sta
 - Rate-limit unauthenticated requests per source address.
 - Key rotation: two hashes per client during a changeover window (expiry is done, D16).
 - Run the Identity Lab's 13 injection cases against this server.
-- Publish the skills: a short page per skill, and a zip per skill for upload to Claude.
+- Publish the skills: a short page per skill. (The zip per skill is done: `scripts/package_skills.py`.)
 - Dockerfile and compose file, like the Identity Lab.
 - Stdio transport for local desktop clients, behind the same gate.
