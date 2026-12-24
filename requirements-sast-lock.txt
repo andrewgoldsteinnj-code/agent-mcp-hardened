@@ -42,7 +42,7 @@ opentelemetry-semantic-conventions==0.66b3
 opentelemetry-util-http==0.66b3
 packaging==26.4
 peewee==3.19.0
-protobuf==7.36.2
+protobuf==7.37.0
 pycparser==3.12
 pydantic==2.14.4
 pydantic-settings==2.16.4
