@@ -25,3 +25,6 @@
 - `requirements-lock.txt`: httpcore2 2.18.0 to 2.18.1, because httpx2 2.18.1 requires it. The lock could not be installed before.
 - `requirements-sast-lock.txt`: put otlp-proto-common (1.45.3), instrumentation-threading and util-http (0.66b3) back to a set that resolves. Both locks now install in a clean Python 3.12 venv and `pip check` is clean.
 - Not fixed here: OSV reports 6 known issues in the CI-only SAST lock (mcp 1.29.0 and wcmatch 8.5.2, pulled in by Semgrep). That lock is not part of the shipped server.
+
+## 2026-12-16: portfolio wording cleanup
+- Reworded the local checks paragraph in the README.
