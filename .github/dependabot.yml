@@ -9,18 +9,28 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 5
-    # httpx2 needs the same version of httpcore2, so a bump of one alone fails to install.
-    # One group, one PR (DECISIONS D19).
+    # Packages that pin each other must move together. A bump of one alone fails the install,
+    # so each pair is one group and one PR (DECISIONS D19, D20).
     groups:
       httpx2:
         patterns:
           - "httpx2"
           - "httpcore2"
-    # Semgrep (CI only) caps the opentelemetry pins in requirements-sast-lock.txt, and mcp owns the
-    # one in requirements-lock.txt. They move when Semgrep or mcp moves, so Dependabot skips them
-    # (DECISIONS D19).
-    ignore:
-      - dependency-name: "opentelemetry-*"
+      mcp:
+        patterns:
+          - "mcp"
+          - "mcp-*"
+  # The CI-only Semgrep lock is in sast/. Semgrep caps most of the packages around it, so only
+  # Semgrep itself gets PRs there. The rest move when the lock is regenerated (DECISIONS D20).
+  - package-ecosystem: "pip"
+    directory: "/sast"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 1
+    allow:
+      - dependency-name: "semgrep"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:

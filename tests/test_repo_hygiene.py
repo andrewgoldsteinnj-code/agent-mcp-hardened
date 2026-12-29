@@ -50,6 +50,15 @@ def test_dependabot_watches_pip_and_actions():
         assert re.search(rf'package-ecosystem:\s*"?{eco}"?', text), eco
 
 
+def test_semgrep_lock_stays_out_of_the_root_and_only_semgrep_gets_prs_there():
+    # Semgrep caps most of the packages around it, so a single bump there cannot install (DECISIONS D20).
+    assert not (ROOT / "requirements-sast.txt").exists()
+    assert not (ROOT / "requirements-sast-lock.txt").exists()
+    text = (ROOT / ".github" / "dependabot.yml").read_text()
+    entry = text.split('directory: "/sast"', 1)[1].split("package-ecosystem:", 1)[0]
+    assert re.search(r'dependency-name:\s*"semgrep"', entry)
+
+
 def test_codeowners_covers_workflows_tests_and_threat_model():
     text = (ROOT / ".github" / "CODEOWNERS").read_text()
     owned = {line.split()[0] for line in text.splitlines() if line.strip() and not line.startswith("#")}
@@ -76,11 +85,11 @@ def test_ci_installs_from_the_lockfile_and_scans_it():
 
 def test_semgrep_runs_in_ci_from_a_pinned_lockfile():
     ci = (ROOT / ".github" / "workflows" / "ci.yml").read_text()
-    assert "-r requirements-sast-lock.txt" in ci
+    assert "-r sast/requirements-lock.txt" in ci
     assert "scripts/semgrep_gate.py" in ci
     assert "--metrics=off" in ci
-    locked = requirement_pins(ROOT / "requirements-sast-lock.txt")
-    assert locked.get("semgrep") == requirement_pins(ROOT / "requirements-sast.txt")["semgrep"]
+    locked = requirement_pins(ROOT / "sast" / "requirements-lock.txt")
+    assert locked.get("semgrep") == requirement_pins(ROOT / "sast" / "requirements.txt")["semgrep"]
 
 
 def test_gitignore_keeps_secrets_and_audit_logs_out():

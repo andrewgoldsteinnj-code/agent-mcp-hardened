@@ -10,4 +10,3 @@ Ideas that are out of scope for v0.1. Each needs Andrew's go-ahead before it sta
 - Publish the skills: a short page per skill. (The zip per skill is done: `scripts/package_skills.py`.)
 - Dockerfile and compose file, like the Identity Lab.
 - Stdio transport for local desktop clients, behind the same gate.
-- Keep `requirements-sast-lock.txt` out of Dependabot's reach (its own folder, or generate it with pip-compile). All five Dependabot PRs that failed on it (#18, #21, #23, #24, #25) touched only that file, and it would let `mcp` and `mcp-types` move as a group (D19). Changes CI paths and the hygiene tests.

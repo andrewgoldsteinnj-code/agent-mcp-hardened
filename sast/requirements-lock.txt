@@ -1,5 +1,5 @@
-# CI-only SAST tool set (DECISIONS D20). Not installed by the lab or its image. Regenerate:
-#   python3.12 -m venv /tmp/sast && /tmp/sast/bin/pip install -r requirements-sast.txt && /tmp/sast/bin/pip freeze > requirements-sast-lock.txt
+# CI-only SAST tool set (DECISIONS D12, D20). Not installed by the lab or its image. Regenerate:
+#   python3.12 -m venv /tmp/sast && /tmp/sast/bin/pip install -r sast/requirements.txt && /tmp/sast/bin/pip freeze > sast/requirements-lock.txt
 # then put these comment lines back on top.
 annotated-types==0.8.0
 anyio==4.16.0

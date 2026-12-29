@@ -37,3 +37,8 @@
 - `.github/dependabot.yml`: skip `opentelemetry-*` updates (Semgrep and mcp own those pins) and group `httpx2` with `httpcore2`. Reasons and limits: D19.
 - Checked with `pip install --dry-run` on Python 3.12: PRs #21, #23, #24 and #25 each fail with the same message as in CI, both locks as committed install, and httpx2 and httpcore2 install only together.
 - Not done: a group for `mcp` and `mcp-types`, and moving the SAST lock out of Dependabot's folder (NEXT.md). The four open PRs are left open.
+
+## 2026-12-29: Semgrep lock moved to sast/ (D20)
+- `requirements-sast.txt` and `requirements-sast-lock.txt` are now `sast/requirements.txt` and `sast/requirements-lock.txt`. `ci.yml` and `tests/test_repo_hygiene.py` use the new paths, and a new test checks the layout.
+- `.github/dependabot.yml`: the root entry no longer sees the SAST lock. A second entry for `/sast` allows only `semgrep`. The D19 `ignore` rule is gone, and `mcp` with `mcp-types` is a group.
+- D19 said the OSV gate scans both locks. It scans only the runtime lock. Corrected in D19 and D20.

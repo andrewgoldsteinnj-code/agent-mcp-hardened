@@ -31,6 +31,6 @@ Ask Andrew first (CLAUDE.md). Then, for each new package:
 
 ## Repo settings
 - Actions are pinned to full commit SHAs, and every workflow's token is read-only. `tests/test_repo_hygiene.py` checks both.
-- Dependabot opens update PRs for pip and Actions. It skips `opentelemetry-*` (Semgrep and mcp own those pins) and groups httpx2 with httpcore2 (DECISIONS D19).
+- Dependabot opens update PRs for pip and Actions. The CI-only Semgrep lock is in `sast/`, and only Semgrep itself gets PRs there. `httpx2` with `httpcore2`, and `mcp` with `mcp-types`, update as groups (DECISIONS D19, D20).
 - CODEOWNERS covers `.github/`, `tests/`, `skills/`, `THREAT_MODEL.md` and `tools.lock.json`.
 - Branch ruleset on `main`: see DECISIONS D15.
