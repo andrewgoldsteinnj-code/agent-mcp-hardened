@@ -16,7 +16,7 @@
 
   <section aria-labelledby="lock-h">
     <h2 id="lock-h">1. The lockfile you reviewed</h2>
-    <p class="meta"><code>tools.lock.json</code> holds one SHA-256 hash per tool, made over its name, description, input schema and hints. <code>python -m mcphard.manifest</code> writes it, and a test fails if it does not match the server's code, so a change to a tool shows up in review.</p>
+    <p class="meta"><code>tools.lock.json</code> holds one SHA-256 hash per tool, made over its name, description, input schema and hints. <code>python -m mcphard.manifest</code> makes it, and a test fails if it does not match the server's code, so a change to a tool shows up in review.</p>
     <ul id="lock" class="plain"></ul>
   </section>
 
