@@ -42,3 +42,7 @@
 - `requirements-sast.txt` and `requirements-sast-lock.txt` are now `sast/requirements.txt` and `sast/requirements-lock.txt`. `ci.yml` and `tests/test_repo_hygiene.py` use the new paths, and a new test checks the layout.
 - `.github/dependabot.yml`: the root entry no longer sees the SAST lock. A second entry for `/sast` allows only `semgrep`. The D19 `ignore` rule is gone, and `mcp` with `mcp-types` is a group.
 - D19 said the OSV gate scans both locks. It scans only the runtime lock. Corrected in D19 and D20.
+
+## 2026-12-29: mcp and mcp-types 2.4.0
+- `requirements.txt` and `requirements-lock.txt` move `mcp` and `mcp-types` from 2.3.0 to 2.4.0. This is the root half of Dependabot PR #33. The other half, `sast/requirements-lock.txt`, is left alone because Semgrep pins `mcp==1.29.0` (D12, D20), so #33 itself can never pass the `sast` job.
+- A clean venv installs the lock and 150 tests pass. No change to the server, tools or `tools.lock.json`.
