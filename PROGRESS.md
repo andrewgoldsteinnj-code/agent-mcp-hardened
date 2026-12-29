@@ -32,3 +32,8 @@
 ## 2026-12-16: skill zips
 - `scripts/package_skills.py` writes one zip per skill (only `SKILL.md` inside, fixed timestamps so the bytes repeat). Refuses a skill folder with extra files (D13). 2 new tests (149 pass). Not uploaded to Claude anywhere; Andrew uploads.
 - Not done: AWS hosting, Dockerfile. Both change the bind and host rules, so they need a design decision first.
+
+## 2026-12-29: Dependabot config
+- `.github/dependabot.yml`: skip `opentelemetry-*` updates (Semgrep and mcp own those pins) and group `httpx2` with `httpcore2`. Reasons and limits: D19.
+- Checked with `pip install --dry-run` on Python 3.12: PRs #21, #23, #24 and #25 each fail with the same message as in CI, both locks as committed install, and httpx2 and httpcore2 install only together.
+- Not done: a group for `mcp` and `mcp-types`, and moving the SAST lock out of Dependabot's folder (NEXT.md). The four open PRs are left open.

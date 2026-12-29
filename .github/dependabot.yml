@@ -9,6 +9,18 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 5
+    # httpx2 needs the same version of httpcore2, so a bump of one alone fails to install.
+    # One group, one PR (DECISIONS D19).
+    groups:
+      httpx2:
+        patterns:
+          - "httpx2"
+          - "httpcore2"
+    # Semgrep (CI only) caps the opentelemetry pins in requirements-sast-lock.txt, and mcp owns the
+    # one in requirements-lock.txt. They move when Semgrep or mcp moves, so Dependabot skips them
+    # (DECISIONS D19).
+    ignore:
+      - dependency-name: "opentelemetry-*"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
