@@ -46,3 +46,10 @@
 ## 2026-12-29: mcp and mcp-types 2.4.0
 - `requirements.txt` and `requirements-lock.txt` move `mcp` and `mcp-types` from 2.3.0 to 2.4.0. This is the root half of Dependabot PR #33. The other half, `sast/requirements-lock.txt`, is left alone because Semgrep pins `mcp==1.29.0` (D12, D20), so #33 itself can never pass the `sast` job.
 - A clean venv installs the lock and 150 tests pass. No change to the server, tools or `tools.lock.json`.
+
+## 2026-12-29: browser pin check (D21)
+- `web/`: a static page that runs the pin check on the three sample tools. `pin.js` is a JavaScript copy of `hash_tool` and `check_pins`, `scenarios.js` has the six "try one change" buttons, and `scripts/make_web_data.py` writes `data.js`.
+- `tests/test_web_parity.py`: hashes more than 1,500 edited tools in Python and JavaScript, compares `check_pins` on about 50 combinations, runs every button, checks that `data.js` is current and matches a running server's tool list, and checks the page for network calls, storage and `innerHTML`. It needs node and is skipped without it.
+- Checked by hand: seven deliberate breakages of `pin.js` each made the parity test fail. Clicked through the page in headless Chromium at 1280 and 390 pixels wide: all six buttons, a one-word edit, other key order and spacing, broken JSON, a decimal, an unlisted tool, hostile text in a description and a tool named `constructor`. No console messages and no request outside the page's folder.
+- Found: the Python check does not hash a field the MCP library drops (README known limits, D21). `pin.py` is not changed.
+- Not done: Safari, Firefox, a phone, a screen reader. Hosting on the portfolio site is a separate change in that repo.
