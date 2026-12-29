@@ -57,7 +57,7 @@ rich==15.0.0
 rpds-py==2026.9.1
 ruamel.yaml==0.19.1
 semantic-version==2.10.0
-semgrep==1.188.0
+semgrep==1.190.0
 sse-starlette==3.7.1
 starlette==1.10.0
 structlog==26.1.0
