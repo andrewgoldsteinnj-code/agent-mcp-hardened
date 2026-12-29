@@ -59,7 +59,7 @@ ruamel.yaml==0.19.1
 semantic-version==2.10.0
 semgrep==1.190.0
 sse-starlette==3.7.1
-starlette==1.10.0
+starlette==1.11.2
 structlog==26.1.0
 tomli==2.4.1
 typing-inspection==0.4.5
