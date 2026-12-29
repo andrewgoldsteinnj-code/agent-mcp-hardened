@@ -58,7 +58,7 @@ Clients connect to `http://127.0.0.1:8765/mcp` with `Authorization: Bearer <key>
 | Rate limit | Per client, per minute | `mcphard/ratelimit.py` |
 | Audit log | One JSON line per call; arguments hashed, keys never logged; fails closed | `mcphard/audit.py` |
 | Request limits | 411/413 before MCP parses; DNS rebinding protection | `mcphard/server.py` |
-| Tool pinning | `tools.lock.json` hashes each tool's description and schema; a test fails on drift. A client check (`MCPHARD_KEY=... python -m mcphard.pin URL tools.lock.json`) refuses a server whose tools changed or that shows a tool never reviewed | `mcphard/manifest.py`, `mcphard/pin.py` |
+| Tool pinning | `tools.lock.json` hashes each tool's description and schema; a test fails on drift. A client check (`MCPHARD_KEY=... python -m mcphard.pin URL tools.lock.json`) refuses a server whose tools changed or that shows a tool never reviewed | `mcphard/manifest.py`, `mcphard/pin.py`, `web/pin.js` (browser copy) |
 
 THREAT_MODEL.md maps each threat to its control and the test that proves it. DECISIONS.md explains each choice.
 
@@ -74,6 +74,9 @@ Install: copy a skill's folder into `~/.claude/skills/` for Claude Code, or run 
 
 ## Recorded demo
 A video with a synthetic voice and closed captions, plus a click-through of the same steps, as plain static files made from a real local run: [demo/README.md](demo/README.md).
+
+## Try the pin check in a browser
+A static page that runs the pin check on the three sample tools. Change one word of a description, loosen a limit in a schema, rename a tool or add one, and watch the check stop with the same messages the command prints. It is a JavaScript copy of `hash_tool` and `check_pins`, and a test hashes more than 1,500 edited tools both ways and fails on any difference. No server, no network, no storage: [web/README.md](web/README.md).
 
 ## Check locally before you push
 
@@ -94,6 +97,7 @@ It needs bash, git, curl, python3 and Docker (Semgrep runs in its pinned image).
 - **Labels don't stop a model.** Marking note text as untrusted helps a client, but a model can still obey it. The control that holds is that a read-only client has no write tool.
 - **Rate limits are in memory.** They reset on restart and don't cover unauthenticated requests.
 - **MCP plumbing isn't audited.** `initialize`, `tools/list` and requests refused by the Host check write no audit line.
+- **The pin check hashes what the MCP library keeps.** A client reads each tool through the library before it hashes it, and the library drops a field it does not know. A made-up extra field on a tool entry does not change the hash (DECISIONS D21). A client built on another library would need its own hash over what that library keeps.
 - **Skills are unproven at scale.** They have been read and checked for format, not yet tried by other people.
 
 ## Built with Claude Code

@@ -10,3 +10,4 @@ Ideas that are out of scope for v0.1. Each needs Andrew's go-ahead before it sta
 - Publish the skills: a short page per skill. (The zip per skill is done: `scripts/package_skills.py`.)
 - Dockerfile and compose file, like the Identity Lab.
 - Stdio transport for local desktop clients, behind the same gate.
+- Hash each tool as the server sent it, not as the MCP library reads it, so a field the library drops is covered too (D21). Needs a way to get the raw `tools/list` result from the client library and a decision on whether the lockfile format changes.

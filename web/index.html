@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Hardened MCP server: try the tool pin check</title>
+<meta name="description" content="Change a tool description or schema and watch a lockfile check catch it. A browser copy of the hardened MCP server's pin check, on made-up sample tools. No server, no network.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Hardened MCP server: try the tool pin check</h1>
+  <p class="lede">An MCP server describes each of its tools to an AI agent in plain text, and a model may follow what that text says. If a description changes after you reviewed it, the model reads words you never approved. The pin check guards against that. It hashes every tool the server lists and compares each hash with a lockfile written at review time. Change a sample tool below and watch the check stop. The tools come from the repo's demo server, and nothing leaves your browser.</p>
+  <noscript><p class="err">This page runs the check in your browser, so it needs JavaScript.</p></noscript>
+
+  <section aria-labelledby="lock-h">
+    <h2 id="lock-h">1. The lockfile you reviewed</h2>
+    <p class="meta"><code>tools.lock.json</code> holds one SHA-256 hash per tool, made over its name, description, input schema and hints. <code>python -m mcphard.manifest</code> writes it, and a test fails if it does not match the server's code, so a change to a tool shows up in review.</p>
+    <ul id="lock" class="plain"></ul>
+  </section>
+
+  <section aria-labelledby="server-h">
+    <h2 id="server-h">2. What the server sends now</h2>
+    <p class="meta">Try one change, or edit the JSON in any box below. Untick a tool to see what happens when the server does not list it.</p>
+    <div id="buttons"></div>
+    <p class="meta" id="scenario-note" aria-live="polite"></p>
+    <h3 id="result-h">What the check says</h3>
+    <pre id="result" role="status" aria-labelledby="result-h">Loading the check.</pre>
+    <div id="tools"></div>
+  </section>
+
+  <footer>
+    <h2>Limits</h2>
+    <ul>
+      <li>This page runs a JavaScript copy of two Python functions, <code>hash_tool</code> and <code>check_pins</code>. It is not the Python check and not a server. A test in the repo runs both on the same tools and fails on any difference.</li>
+      <li>It handles the fields name, title, description, inputSchema, outputSchema, annotations and _meta, and whole numbers only. The Python check reads each tool through the MCP library first, which drops fields it does not know and converts some values. This page asks you to leave those out instead of dropping them for you.</li>
+      <li>A changed hash shows that something changed, not whether the change is harmful. Someone still has to read the difference.</li>
+      <li>The three tools are samples from a small demo server over fictional notes. The hash uses your browser's built-in SHA-256, which needs https or localhost.</li>
+    </ul>
+    <p>Built with Claude Code.</p>
+  </footer>
+</main>
+<script src="data.js"></script>
+<script src="pin.js"></script>
+<script src="scenarios.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
