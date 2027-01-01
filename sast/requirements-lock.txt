@@ -38,7 +38,7 @@ opentelemetry-instrumentation-requests==0.66b3
 opentelemetry-instrumentation-threading==0.66b3
 opentelemetry-proto==1.45.3
 opentelemetry-sdk==1.45.3
-opentelemetry-semantic-conventions==0.66b3
+opentelemetry-semantic-conventions==0.67b2
 opentelemetry-util-http==0.66b3
 packaging==26.4
 peewee==3.19.0
